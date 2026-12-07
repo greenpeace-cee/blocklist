@@ -15,6 +15,7 @@ class BlocklistApiTest extends BlocklistTestCase {
    * option group and option name.
    */
   public function testApi3CreateWithOptionNames(): void {
+    $this->collectDeprecations();
     $result = civicrm_api3('Blocklist', 'create', [
       'property_type_id' => 'email',
       'property_value' => 'spammer@example.org',
@@ -41,6 +42,7 @@ class BlocklistApiTest extends BlocklistTestCase {
     $dao->fetch();
     $this->assertEquals($result['id'], $dao->id);
     $this->assertSame('Reported as spam twice', $dao->note);
+    $this->assertSame(['API3 Blocklist.create is deprecated, use API4 Blocklist.create.'], $this->deprecationMessages());
   }
 
   public function testApi3GetAndDelete(): void {
@@ -53,6 +55,7 @@ class BlocklistApiTest extends BlocklistTestCase {
       ->execute()
       ->single()['id'];
 
+    $this->collectDeprecations();
     $result = civicrm_api3('Blocklist', 'get', ['property_value' => '+43 1 234567']);
     $this->assertSame(1, $result['count']);
     $this->assertEquals(2, $result['values'][$id]['property_type_id']);
@@ -60,6 +63,17 @@ class BlocklistApiTest extends BlocklistTestCase {
 
     civicrm_api3('Blocklist', 'delete', ['id' => $id]);
     $this->assertCount(0, Blocklist::get(FALSE)->addWhere('id', '=', $id)->execute());
+    $this->assertSame([
+      'API3 Blocklist.get is deprecated, use API4 Blocklist.get.',
+      'API3 Blocklist.delete is deprecated, use API4 Blocklist.delete.',
+    ], $this->deprecationMessages());
+  }
+
+  /**
+   * Collected deprecation messages without the caller core appends
+   */
+  private function deprecationMessages(): array {
+    return array_map(fn($message) => strstr($message, ' Caller:', TRUE), $this->deprecations);
   }
 
 }
