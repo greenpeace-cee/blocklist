@@ -1,13 +1,15 @@
 # blocklist
 
+[![Run unit tests](https://github.com/greenpeace-cee/blocklist/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/greenpeace-cee/blocklist/actions/workflows/unit-tests.yml)
+
 Manage blocklists of various types in CiviCRM.
 
 The extension is licensed under [AGPL-3.0](LICENSE.txt).
 
 ## Requirements
 
-* PHP v7.2+
-* CiviCRM (5.39+)
+* PHP 8.5+
+* CiviCRM 6.21+
 
 ## Installation (Web UI)
 
@@ -20,7 +22,7 @@ install it with the command-line tool [cv](https://github.com/civicrm/cv).
 
 ```bash
 cd <extension-dir>
-cv dl blocklist@https://github.com/greenpeace-cee/blocklist/archive/master.zip
+cv dl blocklist@https://github.com/greenpeace-cee/blocklist/archive/main.zip
 ```
 
 ## Installation (CLI, Git)
@@ -31,4 +33,22 @@ install it with the command-line tool [cv](https://github.com/civicrm/cv).
 ```bash
 git clone https://github.com/greenpeace-cee/blocklist.git
 cv en blocklist
+```
+
+## Entities
+
+* `Blocklist`: a blocked value (`property_value`) with its property type, block
+  reason and an optional note
+* Option group `blocklist_property_type`: `email`, `phone`, `contact_id`,
+  `ip_address` (CIDR)
+* Option group `blocklist_block_reason`: `spam`, `manual`, `junk`
+
+Blocklist records can be managed through API4.
+
+## Development
+
+Run the tests in a buildkit/civibuild environment:
+
+```bash
+CIVICRM_UF=UnitTests phpunit9
 ```
