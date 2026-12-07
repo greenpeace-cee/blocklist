@@ -66,6 +66,7 @@ return [
       'title' => E::ts('Modified Date'),
       'sql_type' => 'timestamp',
       'input_type' => NULL,
+      'required' => TRUE,
       'readonly' => TRUE,
       'default' => 'CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP',
     ],
